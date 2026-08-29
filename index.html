@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q-FLOW — Smart Hospital Queue Management Platform</title>
+  <meta name="description"
+    content="Q-FLOW intelligently manages your hospital journey to reduce physical waiting queues and optimize hospital efficiency." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Chart.js via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+  <!-- ==========================================
+       APP HEADER & NAVIGATION BAR
+       ========================================== -->
+  <header class="app-header">
+    <div class="header-container">
+      <!-- Logo -->
+      <a href="#" class="logo-brand" data-view-target="landing">
+        <div class="logo-symbol">Q</div>
+        <div class="logo-text">Q-<span>FLOW</span></div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <ul class="nav-links">
+        <li><a href="#" class="nav-link active" data-view-target="landing">Home</a></li>
+        <li><a href="#" class="nav-link" data-view-target="patient-dashboard">Patient Hub</a></li>
+        <li><a href="#" class="nav-link" data-view-target="find-doctor">Find Doctor</a></li>
+        <li><a href="#" class="nav-link" data-view-target="live-queue">Live Queue</a></li>
+        <li><a href="#" class="nav-link" data-view-target="smart-arrival">Smart Arrival</a></li>
+        <li><a href="#" class="nav-link" data-view-target="departments">Heatmap & Balancer</a></li>
+        <li><a href="#" class="nav-link" data-view-target="journey">Journey</a></li>
+        <li><a href="#" class="nav-link" data-view-target="doctor-portal">Doctor Portal</a></li>
+        <li><a href="#" class="nav-link" data-view-target="admin-dashboard">Admin Center</a></li>
+        <li><a href="#" class="nav-link" data-view-target="kiosk-display">TV Display</a></li>
+      </ul>
+
+      <!-- Header Action Buttons -->
+      <div class="header-actions">
+        <!-- Emergency SOS Button -->
+        <button id="btn-emergency-sos" class="btn-emergency" title="Immediate Medical Help">
+          🚨 SOS Emergency
+        </button>
+
+        <!-- Quick Guided Demo Launch -->
+        <button class="btn-primary" style="padding: 0.5rem 0.9rem; font-size: 0.85rem;"
+          onclick="window.qflowSimulation.startGuidedDemo()">
+          🎯 Hackathon Demo Flow
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       MAIN VIEW CONTAINER SPA
+       ========================================== -->
+  <main class="app-main">
+
+    <!-- ======================================================================
+         VIEW 1: LANDING / HOME PAGE
+         ====================================================================== -->
+    <section id="view-landing" class="view-container active">
+      <!-- Hero Section -->
+      <div class="hero-section">
+        <div class="hero-left">
+          <div class="hero-badge">
+            ⚡ Intelligent Hospital Journey Management
+          </div>
+          <h1 class="hero-headline">
+            Stop Waiting.<br />
+            <span class="gradient-text">Start Moving.</span>
+          </h1>
+          <p class="hero-subheading">
+            Q-FLOW intelligently manages your hospital journey so you spend less time waiting and more time getting
+            care.
+          </p>
+
+          <div class="hero-actions">
+            <button class="btn-primary" data-view-target="find-doctor">
+              📅 Book Appointment
+            </button>
+            <button class="btn-secondary" data-view-target="live-queue">
+              📡 Track Live Queue
+            </button>
+          </div>
+
+          <div style="font-size: 0.85rem; color: var(--slate-500); font-weight: 600;">
+            🏆 <em>“Don’t just digitize the queue. Reduce the queue itself.”</em>
+          </div>
+        </div>
+
+        <!-- Hero Mockup Card -->
+        <div class="hero-right">
+          <div class="hero-mockup-card">
+            <div class="mockup-header">
+              <div>
+                <span class="mockup-pill">● LIVE QUEUE DISPATCH</span>
+                <div style="font-size: 0.82rem; color: var(--slate-400); margin-top: 0.3rem;">Cardiology OPD — Room 3
+                </div>
+              </div>
+              <div style="text-align: right;">
+                <span style="font-size: 0.75rem; color: #38BDF8; font-weight: 700;">Dr. Priya Sharma</span>
+              </div>
+            </div>
+
+            <div class="mockup-token-display">
+              <div>
+                <div style="font-size: 0.75rem; color: var(--slate-400); text-transform: uppercase;">Currently Serving
+                </div>
+                <div id="mockup-current-serving" class="mockup-token-val">Q-21</div>
+              </div>
+              <div style="text-align: right;">
+                <div style="font-size: 0.75rem; color: var(--slate-400); text-transform: uppercase;">Your Token</div>
+                <div style="font-size: 1.8rem; font-weight: 800; color: #10B981;">Q-27</div>
+              </div>
+            </div>
+
+            <div class="mockup-queue-progress">
+              <div class="mockup-metric-row">
+                <span>Patients Ahead</span>
+                <span id="mockup-ahead-count">6</span>
+              </div>
+              <div class="mockup-metric-row">
+                <span>Estimated Waiting Time</span>
+                <span id="mockup-est-wait">24 mins</span>
+              </div>
+              <div class="mockup-metric-row">
+                <span>Smart Recommended Arrival</span>
+                <span style="color: #38BDF8;">10:20 AM</span>
+              </div>
+            </div>
+
+            <div style="margin-top: 1.5rem; display: flex; gap: 0.5rem;">
+              <button class="demo-btn primary" style="flex: 1; justify-content: center;"
+                data-view-target="patient-dashboard">
+                Open Patient Portal
+              </button>
+              <button class="demo-btn" style="flex: 1; justify-content: center;"
+                onclick="window.qflowSimulation.stepNext()">
+                Simulate Advance ⏭
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Statistics Grid -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number highlight">42%</div>
+          <div class="stat-label">Less Physical Waiting</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">18</div>
+          <div class="stat-label">Specialist Departments</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">1,200+</div>
+          <div class="stat-label">Daily Patients Handled</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number highlight">91%</div>
+          <div class="stat-label">Queue Efficiency Rating</div>
+        </div>
+      </div>
+
+      <!-- Core Features Grid -->
+      <div class="features-section">
+        <div class="section-tag">End-To-End Orchestration</div>
+        <h2 class="section-title">How Q-FLOW Transforms Hospital Care</h2>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon-box">🧠</div>
+            <h3>Smart Slot Balancing</h3>
+            <p>Predicts OPD crowd levels in advance and guides patients toward less crowded doctors and off-peak time
+              slots.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-box">🏡</div>
+            <h3>Virtual Home Queue</h3>
+            <p>Wait in the comfort of your home. Track live tokens in real time and leave only when your turn
+              approaches.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-box">⏱</div>
+            <h3>Smart Arrival AI</h3>
+            <p>Eliminates overcrowding by calculating personalized arrival recommendations rather than arbitrary early
+              arrivals.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-box">🗺</div>
+            <h3>Multi-Dept Journey Flow</h3>
+            <p>Seamlessly tracks patients from Registration → Vitals → Diagnostic Lab → Doctor Consultation → Pharmacy.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-box">⚡</div>
+            <h3>Bottleneck AI Detection</h3>
+            <p>Hospital administrators receive instant alerts for congested OPD wings and can rebalance counters in one
+              click.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-box">🔄</div>
+            <h3>No-Show Slot Recovery</h3>
+            <p>Unattended appointment slots are automatically released and reassigned to priority waiting-list patients.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Final Tagline Banner -->
+      <div
+        style="background: var(--navy-900); color: var(--white); border-radius: var(--radius-xl); padding: 3rem 2rem; text-align: center; max-width: 1280px; margin: 0 auto; box-shadow: var(--shadow-lg);">
+        <div
+          style="font-size: 0.9rem; color: #38BDF8; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;">
+          Q-FLOW Healthcare Architecture</div>
+        <h3 style="font-size: 2.2rem; font-weight: 900; margin: 0.75rem 0;">“Don’t just digitize the queue.<br /><span
+            style="color: #38BDF8;">Reduce it.</span>”</h3>
+        <p style="color: var(--slate-400); max-width: 600px; margin: 0 auto 1.75rem;">Experience the live prototype with
+          simulated doctor and patient workflows.</p>
+        <button class="btn-primary" onclick="window.qflowSimulation.startGuidedDemo()">
+          🚀 Run Complete Hackathon Demo Walkthrough
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 2: PATIENT DASHBOARD
+         ====================================================================== -->
+    <section id="view-patient-dashboard" class="view-container">
+      <div class="page-header" style="display: flex; justify-content: space-between; align-items: flex-end;">
+        <div>
+          <h2 class="page-title">Patient Overview</h2>
+          <p class="page-subtitle">Welcome back, <strong>Rahul Sharma</strong> (PAT-8842)</p>
+        </div>
+        <div>
+          <span style="font-size: 0.85rem; font-weight: 700; color: var(--slate-500);">Hospital Location:</span>
+          <strong style="color: var(--navy-900);"> Apex Metro Hospital — Bangalore Central</strong>
+        </div>
+      </div>
+
+      <div class="patient-grid">
+        <!-- Left: Circular Queue Meter & Live Stats -->
+        <div class="card-panel">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--navy-900);">Active Live Queue</h3>
+            <span id="patient-status-pill" class="circle-status-pill">In Queue</span>
+          </div>
+
+          <!-- Circular SVG Meter -->
+          <div class="queue-circular-container">
+            <div class="circular-svg-wrap">
+              <svg class="circular-svg" viewBox="0 0 240 240">
+                <circle class="circle-bg" cx="120" cy="120" r="105"></circle>
+                <circle id="circular-progress-meter" class="circle-progress" cx="120" cy="120" r="105"></circle>
+              </svg>
+              <div class="circle-inner-content">
+                <div class="circle-token-title">Your Token</div>
+                <div id="patient-token-badge" class="circle-token-val">Q-27</div>
+                <div style="font-size: 0.78rem; color: var(--slate-500); font-weight: 600;">Cardiology OPD</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Queue Details Row -->
+          <div class="queue-metrics-bar">
+            <div>
+              <div class="metric-item-title">Currently Serving</div>
+              <div id="patient-serving-token" class="metric-item-val" style="color: var(--primary);">Q-21</div>
+            </div>
+            <div>
+              <div class="metric-item-title">Patients Ahead</div>
+              <div id="patient-ahead-count" class="metric-item-val">6</div>
+            </div>
+            <div>
+              <div class="metric-item-title">Estimated Wait</div>
+              <div id="patient-est-wait" class="metric-item-val" style="color: var(--status-mod);">24 mins</div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="patient-action-btns">
+            <button class="btn-primary" data-view-target="live-queue" style="justify-content: center;">
+              📡 Track Live Queue
+            </button>
+            <button id="btn-patient-checkin" class="btn-primary" style="justify-content: center;"
+              onclick="window.qflowState.checkInPatient(); window.qflowApp.showToast('Checked-in at hospital successfully!', 'success');">
+              📍 Check-in at Hospital
+            </button>
+          </div>
+
+          <div style="display: flex; justify-content: center; gap: 1.5rem; margin-top: 1.25rem;">
+            <button style="font-size: 0.85rem; font-weight: 600; color: var(--slate-500);"
+              onclick="window.qflowApp.openBookingModal('DOC-01')">
+              🔄 Reschedule Slot
+            </button>
+            <button style="font-size: 0.85rem; font-weight: 600; color: var(--status-high);"
+              onclick="window.qflowState.cancelAppointment(); window.qflowApp.showToast('Appointment cancelled.', 'warning');">
+              ✕ Cancel Appointment
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Doctor Card & Smart Arrival -->
+        <div>
+          <!-- Smart Arrival Banner -->
+          <div class="smart-arrival-banner">
+            <h4>💡 Smart Arrival Recommendation</h4>
+            <div style="font-size: 0.85rem; color: var(--slate-300);">Recommended Arrival at Hospital:</div>
+            <div class="arrival-time-display">10:20 AM</div>
+            <p>“You don’t need to wait at the hospital unnecessarily. Arrive closer to your consultation time.”</p>
+            <div style="margin-top: 1rem;">
+              <button class="demo-btn" style="background: rgba(255, 255, 255, 0.15);" data-view-target="smart-arrival">
+                View Arrival Countdown & Directions →
+              </button>
+            </div>
+          </div>
+
+          <!-- Doctor Info Card -->
+          <div class="card-panel">
+            <h3 style="font-size: 1.1rem; font-weight: 800; color: var(--navy-900); margin-bottom: 1rem;">Doctor &
+              Appointment Info</h3>
+
+            <div class="doctor-info-box">
+              <img src="https://images.unsplash.com/photo-1594824813589-399859f518e9?auto=format&fit=crop&q=80&w=300"
+                alt="Dr. Priya Sharma" class="doc-avatar-img" />
+              <div class="doc-info-text">
+                <h4 id="patient-doc-name">Dr. Priya Sharma</h4>
+                <p id="patient-doc-spec">Cardiologist • 2nd Floor Wing B</p>
+                <span id="patient-doc-room" class="doc-room-tag">Consultation Room 3</span>
+              </div>
+            </div>
+
+            <div
+              style="display: flex; justify-content: space-between; font-size: 0.88rem; color: var(--slate-600); margin-bottom: 0.75rem;">
+              <span>Scheduled Slot:</span>
+              <strong style="color: var(--navy-900);">Today, 10:30 AM</strong>
+            </div>
+
+            <div
+              style="display: flex; justify-content: space-between; font-size: 0.88rem; color: var(--slate-600); margin-bottom: 1.25rem;">
+              <span>Journey Stage:</span>
+              <strong style="color: var(--primary);">Diagnostic / ECG in progress</strong>
+            </div>
+
+            <button class="btn-secondary" style="width: 100%; justify-content: center;" data-view-target="journey">
+              🗺 View Multi-Department Timeline
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 3: FIND DOCTOR
+         ====================================================================== -->
+    <section id="view-find-doctor" class="view-container">
+      <div class="page-header">
+        <h2 class="page-title">Find Doctor & Smart Scheduling</h2>
+        <p class="page-subtitle">Search top medical specialists with predictive queue analytics and recommended low-wait
+          slots.</p>
+      </div>
+
+      <!-- Search & Filters -->
+      <div class="filter-bar-container">
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+          <div class="search-input-wrap">
+            <span>🔍</span>
+            <input type="text" id="doctor-search-input"
+              placeholder="Search doctor by name, specialization, or room..." />
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <label style="font-size: 0.85rem; font-weight: 700; color: var(--slate-500);">Sort by:</label>
+            <select id="doctor-sort-select"
+              style="padding: 0.6rem 0.9rem; border-radius: var(--radius-md); border: 1px solid var(--slate-200); background: var(--slate-50); font-weight: 600;">
+              <option value="recommended">Recommended (Shortest Queue)</option>
+              <option value="wait">Lowest Waiting Time</option>
+              <option value="experience">Years of Experience</option>
+              <option value="rating">Highest Rated</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Department Pills -->
+        <div class="dept-pills">
+          <button class="dept-pill-btn active" data-dept-id="ALL"
+            onclick="window.qflowApp.selectDeptFilter('ALL', this)">All Departments</button>
+          <button class="dept-pill-btn" data-dept-id="DEP-CARDIO"
+            onclick="window.qflowApp.selectDeptFilter('DEP-CARDIO', this)">❤️ Cardiology</button>
+          <button class="dept-pill-btn" data-dept-id="DEP-GENMED"
+            onclick="window.qflowApp.selectDeptFilter('DEP-GENMED', this)">🩺 General Medicine</button>
+          <button class="dept-pill-btn" data-dept-id="DEP-NEURO"
+            onclick="window.qflowApp.selectDeptFilter('DEP-NEURO', this)">🧠 Neurology</button>
+          <button class="dept-pill-btn" data-dept-id="DEP-PEDIA"
+            onclick="window.qflowApp.selectDeptFilter('DEP-PEDIA', this)">👶 Pediatrics</button>
+          <button class="dept-pill-btn" data-dept-id="DEP-ORTHO"
+            onclick="window.qflowApp.selectDeptFilter('DEP-ORTHO', this)">🦴 Orthopedics</button>
+          <button class="dept-pill-btn" data-dept-id="DEP-ENT"
+            onclick="window.qflowApp.selectDeptFilter('DEP-ENT', this)">👂 ENT</button>
+        </div>
+      </div>
+
+      <!-- Doctor Cards Container -->
+      <div id="doctors-grid-container" class="doctors-grid">
+        <!-- Rendered dynamically via app.js -->
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 4: LIVE VIRTUAL QUEUE
+         ====================================================================== -->
+    <section id="view-live-queue" class="view-container">
+      <div class="page-header" style="text-align: center;">
+        <h2 class="page-title">Live Virtual Queue Tracker</h2>
+        <p class="page-subtitle">Real-time status updates broadcast directly from doctor OPD consultation rooms.</p>
+      </div>
+
+      <div class="live-queue-stage-card">
+        <div class="live-token-pill">YOUR QUEUE TOKEN</div>
+        <div id="live-page-token" class="live-token-number">Q-27</div>
+
+        <div id="live-page-status-msg" class="live-status-message status-waiting-banner">
+          ⏳ <strong>Currently in Virtual Queue</strong> — You can wait comfortably at home.
+        </div>
+
+        <!-- Animated linear queue track -->
+        <div class="queue-track-bar">
+          <div id="live-queue-track-fill" class="queue-track-fill" style="width: 40%;"></div>
+        </div>
+
+        <div class="queue-metrics-bar" style="margin: 2rem 0;">
+          <div>
+            <div class="metric-item-title">Currently Serving</div>
+            <div id="live-page-serving" class="metric-item-val" style="color: var(--primary);">Q-21</div>
+          </div>
+          <div>
+            <div class="metric-item-title">Patients Ahead</div>
+            <div id="live-page-ahead" class="metric-item-val">6</div>
+          </div>
+          <div>
+            <div class="metric-item-title">Estimated Waiting</div>
+            <div id="live-page-wait" class="metric-item-val" style="color: var(--status-mod);">24 mins</div>
+          </div>
+        </div>
+
+        <div
+          style="background: var(--slate-50); padding: 1.25rem; border-radius: var(--radius-lg); border: 1px solid var(--slate-200); margin-bottom: 2rem; text-align: left;">
+          <div style="display: flex; justify-content: space-between;">
+            <div>
+              <div style="font-size: 0.8rem; color: var(--slate-500); font-weight: 600;">CONSULTING DOCTOR</div>
+              <div style="font-weight: 800; color: var(--navy-900);">Dr. Priya Sharma (Cardiology)</div>
+            </div>
+            <div style="text-align: right;">
+              <div style="font-size: 0.8rem; color: var(--slate-500); font-weight: 600;">ROOM NUMBER</div>
+              <div style="font-weight: 800; color: var(--primary);">Consultation Room 3</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Simulated "Next Patient" trigger for hackathon demo -->
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+          <button class="btn-primary" onclick="window.qflowSimulation.stepNext()">
+            ⏭ Simulate Doctor Calling Next Patient
+          </button>
+          <button class="btn-secondary" data-view-target="smart-arrival">
+            ⏱ Smart Arrival System
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 5: SMART ARRIVAL SYSTEM
+         ====================================================================== -->
+    <section id="view-smart-arrival" class="view-container">
+      <div class="page-header">
+        <h2 class="page-title">Smart Arrival Recommendation</h2>
+        <p class="page-subtitle">Eliminating crowded waiting halls by guiding patients to arrive closer to their actual
+          consultation slot.</p>
+      </div>
+
+      <div class="smart-arrival-calculator">
+        <!-- Countdown Box -->
+        <div class="countdown-box">
+          <div style="font-size: 0.85rem; color: #38BDF8; font-weight: 800; text-transform: uppercase;">Countdown to
+            Hospital Arrival</div>
+          <div id="smart-countdown-display" class="countdown-digits">42:15</div>
+          <p style="font-size: 0.95rem; color: var(--slate-400);">Recommended Departure: <strong>10:05 AM</strong> from
+            your home location.</p>
+        </div>
+
+        <!-- Intelligence Details Panel -->
+        <div class="card-panel">
+          <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--navy-900); margin-bottom: 1.25rem;">Arrival
+            Intelligence Breakdown</h3>
+
+          <div
+            style="background: var(--slate-50); padding: 1.25rem; border-radius: var(--radius-lg); border: 1px solid var(--slate-200); margin-bottom: 1.25rem;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem;">
+              <span style="color: var(--slate-600);">Scheduled Appointment:</span>
+              <strong id="smart-scheduled-time" style="color: var(--navy-900);">10:30 AM</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem;">
+              <span style="color: var(--slate-600);">Live OPD Delay Buffer:</span>
+              <strong id="smart-buffer-mins" style="color: var(--status-mod);">10 mins buffer</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem;">
+              <span style="color: var(--slate-600);">Recommended Hospital Entry:</span>
+              <strong id="smart-rec-arrival-time" style="color: var(--primary); font-size: 1.1rem;">10:20 AM</strong>
+            </div>
+          </div>
+
+          <div style="border-left: 4px solid var(--primary); padding-left: 1rem; margin-bottom: 1.5rem;">
+            <p style="font-size: 0.92rem; color: var(--slate-600); line-height: 1.5;">
+              <strong>Why this matters:</strong> “You don’t need to wait at the hospital unnecessarily. Arrive closer to
+              your consultation time to prevent corridor overcrowding.”
+            </p>
+          </div>
+
+          <button class="btn-primary" style="width: 100%; justify-content: center;" data-view-target="journey">
+            🚀 Proceed to Multi-Department Journey
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 6: DEPARTMENT CROWD HEATMAP & QUEUE BALANCER
+         ====================================================================== -->
+    <section id="view-departments" class="view-container">
+      <div class="page-header">
+        <h2 class="page-title">Hospital Department Heatmap</h2>
+        <p class="page-subtitle">Real-time crowd congestion index across all hospital outpatient departments.</p>
+      </div>
+
+      <!-- Heatmap Cards Grid -->
+      <div id="dept-heatmap-container" class="dept-heatmap-grid">
+        <!-- Rendered dynamically via app.js -->
+      </div>
+
+      <!-- Queue Balancer Section -->
+      <div class="balancer-box">
+        <div
+          style="font-size: 0.82rem; font-weight: 800; color: #38BDF8; letter-spacing: 1px; text-transform: uppercase;">
+          ⚖️ Smart Queue Balancer
+        </div>
+        <h3 style="font-size: 1.6rem; font-weight: 800; margin: 0.35rem 0 1rem;">Alternative Doctor Load Rebalancer</h3>
+        <p style="color: var(--slate-300); font-size: 0.95rem; max-width: 700px;">
+          Automatically detects overcrowded doctors and suggests available peers in the same specialty with shorter
+          waiting times.
+        </p>
+
+        <div class="balancer-grid">
+          <!-- Overcrowded Doctor -->
+          <div class="balancer-doc-card">
+            <span
+              style="font-size: 0.72rem; font-weight: 800; background: rgba(239, 68, 68, 0.25); color: #F87171; padding: 0.2rem 0.5rem; border-radius: var(--radius-sm);">
+              🔴 HIGH QUEUE
+            </span>
+            <h4 style="font-size: 1.15rem; font-weight: 800; margin-top: 0.5rem;">Dr. Arvind Patel</h4>
+            <div style="font-size: 0.85rem; color: var(--slate-400);">Cardiology OPD</div>
+            <div style="margin-top: 1rem;">
+              <div style="font-size: 0.82rem; color: var(--slate-400);">Current Queue: <strong>32 Patients</strong>
+              </div>
+              <div style="font-size: 1.2rem; font-weight: 800; color: #F87171;">Estimated Wait: ~48 mins</div>
+            </div>
+          </div>
+
+          <div class="balancer-arrow">➔</div>
+
+          <!-- Recommended Doctor -->
+          <div class="balancer-doc-card highlight-rec">
+            <span
+              style="font-size: 0.72rem; font-weight: 800; background: var(--status-low); color: var(--white); padding: 0.2rem 0.5rem; border-radius: var(--radius-sm);">
+              ⭐ RECOMMENDED (SAVE 36 MINS)
+            </span>
+            <h4 style="font-size: 1.15rem; font-weight: 800; margin-top: 0.5rem;">Dr. Priya Sharma</h4>
+            <div style="font-size: 0.85rem; color: #A7F3D0;">Cardiology OPD (Room 3)</div>
+            <div style="margin-top: 1rem;">
+              <div style="font-size: 0.82rem; color: #A7F3D0;">Current Queue: <strong>8 Patients</strong></div>
+              <div style="font-size: 1.2rem; font-weight: 800; color: #34D399;">Estimated Wait: ~12 mins</div>
+            </div>
+            <button class="btn-primary"
+              style="margin-top: 1rem; width: 100%; justify-content: center; font-size: 0.85rem; padding: 0.55rem;"
+              onclick="window.qflowState.switchQueueBalancerDoctor(); window.qflowApp.showToast('Switched to Dr. Priya Sharma! Wait reduced to 12 mins.', 'success'); window.qflowApp.navigateTo('patient-dashboard');">
+              Switch to Dr. Priya & Save 36m ⚡
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 7: MULTI-DEPARTMENT PATIENT JOURNEY
+         ====================================================================== -->
+    <section id="view-journey" class="view-container">
+      <div class="page-header">
+        <h2 class="page-title">Multi-Department Patient Journey</h2>
+        <p class="page-subtitle">End-to-end timeline tracking every physical and diagnostic checkpoint during your
+          visit.</p>
+      </div>
+
+      <div class="journey-timeline-card">
+        <div
+          style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--slate-200); padding-bottom: 1.25rem; margin-bottom: 2rem;">
+          <div>
+            <div style="font-size: 0.8rem; color: var(--slate-400); font-weight: 700; text-transform: uppercase;">
+              PATIENT TRIP OVERVIEW</div>
+            <div style="font-size: 1.2rem; font-weight: 800; color: var(--navy-900);">Rahul Sharma (Token: Q-27)</div>
+          </div>
+          <div style="text-align: right;">
+            <div style="font-size: 0.8rem; color: var(--slate-400); font-weight: 700;">TOTAL ESTIMATED HOSPITAL TIME
+            </div>
+            <div id="journey-total-time" style="font-size: 1.4rem; font-weight: 900; color: var(--primary);">58 minutes
+            </div>
+          </div>
+        </div>
+
+        <ul id="journey-timeline-list" class="timeline-step-list">
+          <!-- Rendered dynamically via app.js -->
+        </ul>
+
+        <div style="margin-top: 2.5rem; display: flex; gap: 1rem; justify-content: flex-end;">
+          <button class="btn-secondary" data-view-target="live-queue">
+            ← Live Queue
+          </button>
+          <button class="btn-primary" data-view-target="prescriptions">
+            View Prescriptions & Pharmacy →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 8: DIGITAL PRESCRIPTIONS & MEDICINE REMINDERS
+         ====================================================================== -->
+    <section id="view-prescriptions" class="view-container">
+      <div class="page-header">
+        <h2 class="page-title">E-Prescriptions & Medicine Reminders</h2>
+        <p class="page-subtitle">Automated dosage reminders generated immediately following doctor consultation.</p>
+      </div>
+
+      <div
+        style="background: var(--primary-light); border: 1px solid rgba(2, 132, 199, 0.2); border-radius: var(--radius-lg); padding: 1.25rem 1.5rem; margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <div style="font-weight: 800; color: var(--navy-900); font-size: 1.1rem;">💊 Pharmacy Dispensation Token:
+            PH-09</div>
+          <div style="font-size: 0.88rem; color: var(--slate-600);">Your medications are currently being packed at
+            <strong>Smart Pharmacy Counter 2</strong>.</div>
+        </div>
+        <span
+          style="font-size: 0.8rem; font-weight: 800; background: var(--white); color: var(--primary); padding: 0.35rem 0.75rem; border-radius: var(--radius-full); box-shadow: var(--shadow-sm);">
+          Est. Ready: 3 mins
+        </span>
+      </div>
+
+      <div id="prescriptions-grid-container" class="prescription-grid">
+        <!-- Rendered dynamically via app.js -->
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 9: DOCTOR DASHBOARD
+         ====================================================================== -->
+    <section id="view-doctor-portal" class="view-container">
+      <div class="page-header" style="display: flex; justify-content: space-between; align-items: flex-end;">
+        <div>
+          <h2 class="page-title">Doctor Consultation Portal</h2>
+          <p class="page-subtitle">Dr. Priya Sharma — Cardiology Department • Consultation Room 3</p>
+        </div>
+        <span
+          style="font-size: 0.85rem; font-weight: 800; background: var(--status-low-bg); color: var(--status-low-text); padding: 0.35rem 0.85rem; border-radius: var(--radius-full); border: 1px solid var(--status-low-border);">
+          ● Active Consultation Session
+        </span>
+      </div>
+
+      <div class="doctor-console-grid">
+        <!-- Active Patient Card -->
+        <div class="current-consult-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <span style="font-size: 0.8rem; font-weight: 800; text-transform: uppercase; color: var(--primary);">CURRENT
+              PATIENT IN ROOM</span>
+            <span style="font-size: 0.85rem; color: var(--slate-400);">Consultation Timer: <strong>08:42</strong></span>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.75rem;">
+            <div id="doctor-current-patient-token"
+              style="font-size: 3.5rem; font-weight: 900; color: var(--navy-900); line-height: 1;">Q-21</div>
+            <div style="font-size: 1.15rem; font-weight: 700; color: var(--navy-800);">Rahul Sharma (34y, M)</div>
+          </div>
+
+          <div class="patient-vitals-badge-grid">
+            <div class="vital-tag">BP: <strong>120/80</strong></div>
+            <div class="vital-tag">Pulse: <strong>72 bpm</strong></div>
+            <div class="vital-tag">SpO2: <strong>99%</strong></div>
+            <div class="vital-tag">Temp: <strong>98.4°F</strong></div>
+          </div>
+
+          <div
+            style="background: var(--slate-50); padding: 1rem; border-radius: var(--radius-md); border: 1px solid var(--slate-200); margin: 1.25rem 0;">
+            <div style="font-size: 0.8rem; font-weight: 700; color: var(--slate-500);">DIAGNOSTIC STATUS</div>
+            <div style="font-size: 0.92rem; font-weight: 600; color: var(--navy-900);">ECG complete. Normal sinus
+              rhythm. Reviewing lipid profiles.</div>
+          </div>
+
+          <div class="doctor-action-row">
+            <button class="btn-success" style="flex: 1; justify-content: center;"
+              onclick="window.qflowApp.doctorCompleteConsultation()">
+              ✓ Complete Consultation & Issue Rx
+            </button>
+            <button class="btn-primary" style="flex: 1; justify-content: center;"
+              onclick="window.qflowApp.doctorCallNext()">
+              🔔 Call Next Patient
+            </button>
+          </div>
+        </div>
+
+        <!-- Upcoming Queue Pipeline -->
+        <div class="card-panel">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+            <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--navy-900);">Next in Queue</h3>
+            <span id="doctor-queue-count" style="font-size: 0.85rem; font-weight: 700; color: var(--slate-500);">8
+              Patients Waiting</span>
+          </div>
+
+          <div id="doctor-next-queue-list">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <div style="margin-top: 1.5rem; text-align: center;">
+            <button class="demo-btn"
+              style="color: var(--status-high); background: var(--status-high-bg); border-color: var(--status-high-border);"
+              onclick="window.qflowApp.handleReleaseSlot('NS-101')">
+              ⚠️ Mark Current as No-Show & Release
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 10: HOSPITAL ADMIN COMMAND CENTER
+         ====================================================================== -->
+    <section id="view-admin-dashboard" class="view-container">
+      <div class="page-header" style="display: flex; justify-content: space-between; align-items: flex-end;">
+        <div>
+          <h2 class="page-title">Hospital Admin Command Center</h2>
+          <p class="page-subtitle">Real-time throughput metrics, automated bottleneck resolution & capacity
+            intelligence.</p>
+        </div>
+        <span style="font-size: 0.85rem; color: var(--slate-500); font-weight: 600;">Peak Hours: <strong>10:00 AM –
+            12:00 PM</strong></span>
+      </div>
+
+      <!-- KPI Summary Cards -->
+      <div class="admin-stats-row">
+        <div class="stat-card">
+          <div id="admin-total-patients" class="stat-number">1,248</div>
+          <div class="stat-label">Total Patients Today</div>
+        </div>
+        <div class="stat-card">
+          <div id="admin-avg-wait" class="stat-number highlight">18 mins</div>
+          <div class="stat-label">Average Waiting Time</div>
+        </div>
+        <div class="stat-card">
+          <div id="admin-efficiency" class="stat-number highlight">91%</div>
+          <div class="stat-label">Queue Efficiency Rating</div>
+        </div>
+        <div class="stat-card">
+          <div id="admin-noshow-rate" class="stat-number">7%</div>
+          <div class="stat-label">No-Show Rate</div>
+        </div>
+      </div>
+
+      <!-- Bottleneck AI Optimizer Banner (Section 13) -->
+      <div id="bottleneck-card" class="bottleneck-alert-card">
+        <div class="bottleneck-left">
+          <h3 id="bottleneck-title">⚠ BOTTLENECK DETECTED (Neurology)</h3>
+          <p id="bottleneck-desc">
+            Current Waiting: 54 mins | 28 Patients in Queue. Suggested Action: Redirect new appointments to Dr. Ananya
+            Roy and activate Counter 2.
+          </p>
+        </div>
+        <button id="btn-optimize-bottleneck" class="btn-optimize-ai" onclick="window.qflowApp.optimizeQueueAI()">
+          ⚡ Optimize Queue
+        </button>
+      </div>
+
+      <!-- Chart.js Visualizations Grid (Section 12) -->
+      <div class="admin-charts-grid">
+        <!-- Chart 1: Patients per Hour -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div class="chart-card-title">📈 Patient Inflow Traffic by Hour</div>
+            <span style="font-size: 0.78rem; color: var(--primary); font-weight: 700;">Live Sensor Stream</span>
+          </div>
+          <div class="chart-container-wrap">
+            <canvas id="chart-hourly-traffic"></canvas>
+          </div>
+        </div>
+
+        <!-- Chart 2: Department Waiting Times -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div class="chart-card-title">⏱ Department Waiting Times (Mins)</div>
+            <span style="font-size: 0.78rem; color: var(--slate-400);">Threshold: 30m</span>
+          </div>
+          <div class="chart-container-wrap">
+            <canvas id="chart-dept-wait"></canvas>
+          </div>
+        </div>
+
+        <!-- Chart 3: Doctor Workload -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div class="chart-card-title">👨‍⚕️ Doctor Active Queue Workload</div>
+            <span style="font-size: 0.78rem; color: var(--slate-400);">OPD Rooms 1-6</span>
+          </div>
+          <div class="chart-container-wrap">
+            <canvas id="chart-doctor-workload"></canvas>
+          </div>
+        </div>
+
+        <!-- Chart 4: Queue Efficiency Breakdown -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div class="chart-card-title">🎯 SLA & Queue Efficiency Breakdown</div>
+            <span style="font-size: 0.78rem; color: var(--status-low); font-weight: 700;">91% On-Track</span>
+          </div>
+          <div class="chart-container-wrap">
+            <canvas id="chart-queue-efficiency"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- No-Show Slot Recovery Table (Section 10) -->
+      <div class="recovery-table-card">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--navy-900);">No-Show Slot Recovery Desk</h3>
+            <p style="font-size: 0.88rem; color: var(--slate-500);">Recover abandoned appointment slots and reassign
+              them to waiting patients.</p>
+          </div>
+          <span style="font-size: 0.8rem; font-weight: 700; color: var(--primary);">Auto-detection Active</span>
+        </div>
+
+        <table class="custom-table">
+          <thead>
+            <tr>
+              <th>Token</th>
+              <th>Patient Name</th>
+              <th>Department & Doctor</th>
+              <th>Missed Duration</th>
+              <th>Recovery Action</th>
+            </tr>
+          </thead>
+          <tbody id="no-show-table-body">
+            <!-- Rendered dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 11: TV KIOSK / WAITING HALL DISPLAY MODE
+         ====================================================================== -->
+    <section id="view-kiosk-display" class="view-container">
+      <div class="kiosk-screen-wrap">
+        <div
+          style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid rgba(255, 255, 255, 0.15); padding-bottom: 1.5rem;">
+          <div>
+            <div style="font-size: 1.1rem; color: #38BDF8; font-weight: 800; letter-spacing: 1px;">APEX METROPOLITAN
+              HOSPITAL</div>
+            <h2 style="font-size: 2.2rem; font-weight: 900; color: var(--white);">OPD Live Waiting Hall Board</h2>
+          </div>
+          <div style="text-align: right;">
+            <div style="font-size: 0.85rem; color: #94A3B8;">AUDIO CHIME: ACTIVE</div>
+            <div style="font-size: 1.4rem; font-weight: 800; color: #38BDF8;">10:32 AM</div>
+          </div>
+        </div>
+
+        <div id="kiosk-rooms-grid" class="kiosk-grid">
+          <!-- Rendered dynamically via app.js -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================
+       MODALS & OVERLAYS
+       ========================================== -->
+
+  <!-- 1. Smart Appointment Booking Modal -->
+  <div id="booking-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Smart Slot Booking</h3>
+        <button class="modal-close-btn">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 1.25rem;">
+          <img id="booking-doc-avatar" src="" alt="Doctor"
+            style="width: 56px; height: 56px; border-radius: var(--radius-md); object-fit: cover;" />
+          <div>
+            <h4 id="booking-doc-name" style="font-size: 1.15rem; font-weight: 800; color: var(--navy-900);"></h4>
+            <div id="booking-doc-spec" style="font-size: 0.85rem; color: var(--primary);"></div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 1.25rem;">
+          <label
+            style="font-size: 0.85rem; font-weight: 700; color: var(--slate-600); display: block; margin-bottom: 0.35rem;">Patient
+            Name</label>
+          <input type="text" id="booking-patient-name" value="Rahul Sharma"
+            style="width: 100%; padding: 0.75rem 1rem; border-radius: var(--radius-md); border: 1px solid var(--slate-200); background: var(--slate-50);" />
+        </div>
+
+        <label
+          style="font-size: 0.85rem; font-weight: 700; color: var(--slate-600); display: block; margin-bottom: 0.5rem;">
+          Select Available Slot (Color-coded by crowd levels):
+        </label>
+
+        <div id="booking-slots-container" class="slots-grid">
+          <!-- Slots rendered dynamically -->
+        </div>
+
+        <div style="display: flex; gap: 0.75rem; justify-content: flex-end; margin-top: 1.5rem;">
+          <button class="btn-secondary modal-cancel-btn">Cancel</button>
+          <button class="btn-primary" onclick="window.qflowApp.confirmBooking()">
+            ✓ Confirm & Generate Token
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Emergency / SOS Modal -->
+  <div id="sos-modal" class="modal-backdrop">
+    <div class="modal-card" style="max-width: 520px;">
+      <div class="modal-header" style="background: #FEF2F2; border-bottom: 1px solid #FECACA;">
+        <h3 class="modal-title" style="color: #991B1B;">🚨 Emergency / SOS Assistance</h3>
+        <button class="modal-close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.95rem; color: var(--slate-700); margin-bottom: 1.25rem;">
+          If you or someone around you requires critical, immediate emergency medical attention, please use the direct
+          triage helpline below:
+        </p>
+
+        <div
+          style="background: var(--slate-50); border: 2px dashed #EF4444; border-radius: var(--radius-lg); padding: 1.5rem; text-align: center; margin-bottom: 1.25rem;">
+          <div style="font-size: 0.85rem; font-weight: 700; color: var(--slate-500);">HOSPITAL 24/7 EMERGENCY HOTLINE
+          </div>
+          <div style="font-size: 1.8rem; font-weight: 900; color: #DC2626; margin: 0.35rem 0;">+91 (080) 4567-9911</div>
+          <div style="font-size: 0.9rem; font-weight: 700; color: var(--navy-900);">National Ambulance: Toll Free 108
+          </div>
+        </div>
+
+        <div
+          style="background: var(--slate-100); padding: 1rem; border-radius: var(--radius-md); font-size: 0.88rem; color: var(--slate-600); margin-bottom: 1.5rem;">
+          📍 <strong>Emergency Room Location:</strong> Ground Floor, Trauma Wing — Gate 1 (Green Corridor Access).
+        </div>
+
+        <button class="btn-primary" style="width: 100%; justify-content: center; background: #DC2626;"
+          onclick="window.qflowApp.closeModal('sos-modal'); window.qflowApp.showToast('Emergency desk alerted for trauma standby.', 'warning');">
+          I Understand — Close Window
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Guided 19-Step Hackathon Demo Modal -->
+  <div id="guided-demo-modal" class="modal-backdrop">
+    <div class="modal-card" style="max-width: 580px; border: 2px solid var(--primary);">
+      <div class="modal-header" style="background: var(--primary-light);">
+        <div>
+          <span id="demo-step-progress"
+            style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--primary);">Step 1 of
+            19</span>
+          <h3 id="demo-step-title" class="modal-title" style="font-size: 1.2rem; color: var(--navy-900);"></h3>
+        </div>
+        <button class="modal-close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="demo-step-desc"
+          style="font-size: 1rem; color: var(--navy-700); line-height: 1.5; margin-bottom: 1.25rem;"></p>
+
+        <div id="demo-step-hint"
+          style="background: #FFFBEB; border: 1px solid #FDE68A; color: #92400E; padding: 0.85rem 1rem; border-radius: var(--radius-md); font-size: 0.88rem; margin-bottom: 1.5rem;">
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <button id="btn-demo-prev" class="btn-secondary" style="font-size: 0.88rem; padding: 0.5rem 1rem;">
+            ← Previous
+          </button>
+          <button id="btn-demo-next" class="btn-primary" style="font-size: 0.88rem; padding: 0.5rem 1.25rem;">
+            Next Step →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ==========================================
+       PERSISTENT FLOATING DEMO CONTROLLER BAR
+       ========================================== -->
+  <aside class="demo-controller-bar">
+    <span class="demo-tag">Hackathon Demo Controls</span>
+
+    <button id="btn-auto-sim" class="demo-btn">
+      ▶ Run Live Simulation
+    </button>
+
+    <button id="btn-step-next" class="demo-btn">
+      ⏭ Step Next
+    </button>
+
+    <button id="btn-guided-demo" class="demo-btn primary">
+      🎯 Guided Demo Runner
+    </button>
+
+    <button id="btn-reset-demo" class="demo-btn" title="Reset all state to initial test values">
+      🔄 Reset
+    </button>
+  </aside>
+
+  <!-- ==========================================
+       MOBILE BOTTOM NAVIGATION BAR
+       ========================================== -->
+  <nav class="mobile-bottom-nav">
+    <div class="mobile-nav-items">
+      <button class="mob-nav-btn active" data-view-target="landing">
+        <span>🏠</span>
+        <span>Home</span>
+      </button>
+      <button class="mob-nav-btn" data-view-target="patient-dashboard">
+        <span>👤</span>
+        <span>Patient</span>
+      </button>
+      <button class="mob-nav-btn" data-view-target="find-doctor">
+        <span>🔍</span>
+        <span>Doctors</span>
+      </button>
+      <button class="mob-nav-btn" data-view-target="live-queue">
+        <span>📡</span>
+        <span>Live Queue</span>
+      </button>
+      <button class="mob-nav-btn" data-view-target="admin-dashboard">
+        <span>📊</span>
+        <span>Admin</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- App Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/simulation.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
